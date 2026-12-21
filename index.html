@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shogun - Card Battle vs Bot</title>
+<meta name="claude:search" content="A two-player combat card game called Shogun, played against a computer opponent. You place face-down armies in four territories, then reinforce, attack, snipe with ranged attacks, move or draw each turn until one side has no armies left. Looks like a dark green card table. Also known as a card duel or tactical card game.">
+<style>
+:root{--bg:#0e1a14;--felt:#16382b;--felt2:#1d4a39;--ink:#f3ecd9;--gold:#e0b64a;--red:#c8372d;--mut:#9fb8aa;--cw:min(96px,calc((min(100vw,560px) - 48px)/4))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>将軍 Shogun</h1>
+    <div class="hbtns">
+      <select id="level" aria-label="Bot difficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select>
+      <button id="bDiscard" class="sm">Discard</button>
+      <button id="bRules" class="sm">Rules</button>
+      <button id="bNew" class="sm">New</button>
+    </div>
+  </header>
+  <div id="status" role="status"></div>
+  <main id="board">
+    <div class="rowlab"><span>Bot</span><span id="botInfo"></span></div>
+    <div class="row opp" id="oppRow"></div>
+    <div class="mid"><span id="deckInfo"></span><span class="line"></span><span id="turnInfo"></span></div>
+    <div class="row me" id="meRow"></div>
+    <div class="rowlab"><span>You</span><span id="meInfo"></span></div>
+  </main>
+  <div id="actions">
+    <button id="bAttack" disabled>Attack</button>
+    <button id="bDraw">Draw card</button>
+    <button id="bCancel" class="ghost">Deselect</button>
+  </div>
+  <div id="hand"></div>
+  <div id="log" aria-live="polite"></div>
+</div>
+<div id="overlay" hidden><div id="ovBox"></div></div>
+<div id="toast" hidden></div>
+<script src="engine.js"></script>
+<script src="bot.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
